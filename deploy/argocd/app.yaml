@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: driving-theory
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/victor-trapp/driving-test
+    targetRevision: main
+    path: k8s
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: driving-theory
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

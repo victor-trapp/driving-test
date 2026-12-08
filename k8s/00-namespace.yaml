@@ -6,6 +6,7 @@ metadata:
     # Flux must never delete this, even if it's removed from git: deleting the namespace
     # deletes the PVC and the database with it.
     kustomize.toolkit.fluxcd.io/prune: disabled
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
   labels:
     app.kubernetes.io/part-of: driving-theory
     # Pods here run as non-root with a read-only root filesystem, so the restricted profile fits.
