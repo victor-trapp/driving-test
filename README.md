@@ -195,7 +195,7 @@ kubectl get pods -n driving-theory
 kubectl get svc -n driving-theory
 ```
 
-Files are numbered so the namespace is created first. The optional Ingress in `k8s/optional/` isn't applied by that command.
+Files are numbered so the namespace is created first.
 
 ### 3. Open it
 
@@ -220,7 +220,7 @@ kubectl -n driving-theory port-forward svc/driving-theory 8080:80
 # then open http://localhost:8080
 ```
 
-For a hostname instead of a port, there's an Ingress for `theory.home.arpa` in `k8s/optional/ingress.yaml`. `home.arpa` is reserved for home networks, so add it to your router's DNS or `/etc/hosts`.
+For a hostname instead of a port, there's an Ingress for `theory.home.arpa` in `k8s/60-ingress.yaml`. `home.arpa` is reserved for home networks, so add it to your router's DNS or `/etc/hosts`.
 
 ### Checking on it
 
